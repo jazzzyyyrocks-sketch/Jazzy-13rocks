@@ -1,0 +1,31 @@
+from pathlib import Path
+import shutil
+import zipfile
+
+# Create a GitHub Pages ready repo structure
+repo_dir = Path("/mnt/data/jazzyrocks_github")
+repo_dir.mkdir(parents=True, exist_ok=True)
+
+# Copy index.html into repo root
+index_file = Path("/mnt/data/jazzyrocks_site/index.html")
+shutil.copy(index_file, repo_dir / "index.html")
+
+# Add a README for GitHub repo
+readme_content = """# JazzyRocks Website
+
+This is the simple website for my YouTube channel [JazzyRocks](https://www.youtube.com/@Jazzy-13rocks).
+
+Deployed with **GitHub Pages**.
+"""
+(repo_dir / "README.md").write_text(readme_content, encoding="utf-8")
+
+# Zip the repo folder
+zip_path = Path("/mnt/data/jazzyrocks_github_repo.zip")
+if zip_path.exists():
+    zip_path.unlink()
+
+with zipfile.ZipFile(zip_path, 'w') as zipf:
+    zipf.write(repo_dir / "index.html", arcname="index.html")
+    zipf.write(repo_dir / "README.md", arcname="README.md")
+
+zip_path
